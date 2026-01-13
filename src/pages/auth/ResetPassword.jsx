@@ -1,40 +1,65 @@
 import React from "react";
+import forgetpassword from "../../assets/images/forgetpassword.png";
+import { useNavigate } from "react-router-dom";
 
 const ResetPassword = () => {
+
+   const navigate = useNavigate();
+
+
+
   return (
-    <main className="min-h-screen flex items-center justify-center bg-pink-100 px-4">
-      <section className="w-full max-w-[420px] bg-white rounded-2xl shadow-[0_20px_40px_rgba(0,0,0,0.12)] p-8 text-center">
+    <div className="flex items-center justify-center bg-[rgba(243,218,218,1)] px-8 w-screen h-screen gap-25">
 
-        <h2 className="text-xl font-semibold text-blue-600 mb-6">
-          Forgot Password ?
-        </h2>
-
+      {/* Left Container */}
+      <div className="flex flex-col items-center justify-center text-center ">
         <img
-          src="/assets/images/forgot-password.png"
-          alt="Email Sent"
-          className="w-[180px] mx-auto mb-6"
+          src={forgetpassword}
+          alt="Forget Password"
+          className="w-[612px] h-[408px]"
         />
 
-        <h3 className="text-md font-semibold text-gray-800 mb-2">
-          Check your email
-        </h3>
-
-        <p className="text-sm text-gray-500 mb-6">
-          A password reset link has been sent to your registered email address.
-          <br />
-          The link will expire in 15 minutes.
+        <p className="text-black-500   ">
+          Enter your registered email address to <br />
+          receive a password reset link.
         </p>
+      </div>
 
-        <button className="w-full bg-red-500 text-white py-2 rounded-full font-semibold hover:bg-red-600 transition">
-          Back To Login
-        </button>
+      {/* Right Container */}
+      <div className="flex flex-col justify-between w-140 h-150 bg-white rounded-t-2xl rounded-b-none
+ shadow-md p-10">
 
-        <p className="text-xs text-gray-400 mt-6">
-          Authorized personnel only
-        </p>
+        <h1 className="text-blue-700 text-xl font-semibold text-start mt-15">
+          Forget Password ?
+        </h1>
 
-      </section>
-    </main>
+        <div className=" ">
+          <h2 className="font-semibold text-ms">Check your email</h2>
+        <p className="text-gray-500 text-xs">A password reset link has been sent to your registered email address <br /> the link will expire in 15 minutes.</p>
+
+        </div>
+        
+
+         
+          <button
+            type=""
+           onClick={() => navigate("/")}
+            className="w-full bg-red-500 text-white rounded-full py-2 mt-15 hover:bg-red-600 focus:outline-none focus:ring-red-300"
+          >
+            Back to Login
+          </button>
+
+      
+
+        
+
+          <p className="text-xs text-center text-black-400  mt-10  ">
+            Authorized personnel only
+          </p>
+        
+
+      </div>
+    </div>
   );
 };
 
