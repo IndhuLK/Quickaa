@@ -1,13 +1,23 @@
 import React from "react";
-import { Search, Settings, Bell } from "lucide-react";
+import {  Settings, Bell } from "lucide-react";
+import { dashboardRoutes } from "../../utils/dashboardRoutes";
+import { useLocation } from "react-router-dom";
+
 
 const Topbar = () => {
+  const location = useLocation();
+
+  const currentRoute = dashboardRoutes.find(
+    (route) => route.path === location.pathname);
+
+  const title = currentRoute ? currentRoute.label : "Dashboard";
+
   return (
     <header className="h-25 w-300 bg-white flex   items-center justify-between px-8 shadow-[0_4px_20px_rgba(0,0,0,0.08)] rounded-t-none rounded-b-2xl ml-auto mt-0 mr-4 ">
 
       {/* Left: Page Title */}
       <h1 className="text-xl font-semibold text-black">
-        Dashboard
+        {title}
       </h1>
 
       {/* Right Section */}

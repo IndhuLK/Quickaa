@@ -1,6 +1,7 @@
 import React from "react";
 import Topbar from "../../components/dashboard/Topbar";
 import Sidebar from "../../components/dashboard/Sidebar";
+import { Outlet } from "react-router-dom";
 
 const Dashboard = () => {
   return (
@@ -18,7 +19,7 @@ const Dashboard = () => {
         
         <div className="p-6">
 
-          <h2>DashBoard Content</h2>
+          <Outlet/>
        
         </div>
 
