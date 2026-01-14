@@ -5,6 +5,8 @@ import Login from "./pages/auth/Login";
 import ForgetPassword from "./pages/auth/ForgetPassword";
 import ResetPassword from "./pages/auth/ResetPassword";
 import Sidebar from "./components/dashboard/Sidebar";
+import Topbar from "./components/dashboard/Topbar";
+import Dashboard from "./pages/dashboard/Dashboard";
 
 const App = () => {
   return (
@@ -17,7 +19,11 @@ const App = () => {
     // </BrowserRouter>
 
     <>
-    <Sidebar/>
+    {/* <Sidebar/> */}
+
+    {/* <Topbar/> */}
+
+    <Dashboard/>
     
     </>
   );

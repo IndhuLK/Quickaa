@@ -29,11 +29,11 @@ const Sidebar = () => {
 ];
 
   return (
-    <aside className="w-68   bg-white flex flex-col brorder-r border-gray-200 shadow-[0_8px_24px_rgba(0,0,0,0.12)] mb-0 mt-15 rounded-t-2xl rounded-b-none">
+    <aside className="w-68 h-full  bg-white flex flex-col brorder-r border-gray-200 shadow-[0_8px_24px_rgba(0,0,0,0.12)] rounded-t-2xl rounded-b-none mt-10 ml-5">
 
       {/* Logo */}
       <div className=" flex items-center justify-center ">
-        <img src={logo} alt="Logo" className="w-25 h-15" />
+        <img src={logo} alt="Logo" className="w-25 h-16" />
       </div>
 
       {/* Navigation */}
@@ -62,7 +62,7 @@ const Sidebar = () => {
       </nav>
 
       {/* Logout */}
-      <div className="p-2 ">
+      <div className="p-4 ">
         <button className="w-full bg-red-500 text-white py-2 rounded-full ">
           Logout
         </button>
