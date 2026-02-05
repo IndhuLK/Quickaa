@@ -8,6 +8,7 @@ import Orders from "./pages/dashboard/Orders";
 import DeliveryPartners from "./pages/dashboard/DeliveryPartners";
 import Restaurants from "./pages/dashboard/Restaurants";
 import Customers from "./pages/dashboard/Customers";
+import CustomerDetails from "./pages/dashboard/CustomerDetails"; // ✅ already imported
 import Finance from "./pages/dashboard/Finance";
 import Offers from "./pages/dashboard/Offers";
 import AdminManagement from "./pages/dashboard/AdminManagement";
@@ -27,7 +28,6 @@ const App = () => {
       <Routes>
         <Route path="/" element={<Navigate to="/dashboard" replace />} />
         <Route path="/home" element={<Home />} />
-
         <Route path="/register" element={<Register />} />
         <Route path="/login" element={<UserLogin />} />
 
@@ -38,6 +38,13 @@ const App = () => {
           <Route path="delivery-partners" element={<DeliveryPartners />} />
           <Route path="restaurants" element={<Restaurants />} />
           <Route path="customers" element={<Customers />} />
+
+         
+          <Route
+            path="customers/:customerId"
+            element={<CustomerDetails />}
+          />
+
           <Route path="finance" element={<Finance />} />
           <Route path="offers" element={<Offers />} />
           <Route path="admin-management" element={<AdminManagement />} />
