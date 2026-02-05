@@ -5,19 +5,19 @@ import { Outlet } from "react-router-dom";
 
 const Dashboard = () => {
   return (
-    <div className="flex min-h-screen bg-gray-50">
+    <div className="flex min-h-screen bg-gray-50 overflow-hidden">
 
       {/* Sidebar  */}
       <Sidebar />
 
       {/* Right Side */}
-      <div className="flex flex-col flex-1">
+      <div className="flex flex-col flex-1 overflow-hidden">
 
         {/* Topbar  */}
         <Topbar />
 
         
-        <div className="p-6">
+        <div className="flex-1 overflow-y-auto overflow-x-hidden p-6">
 
           <Outlet/>
        
