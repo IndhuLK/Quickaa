@@ -10,9 +10,10 @@ import Restaurants from "./pages/dashboard/Restaurants";
 import Customers from "./pages/dashboard/Customers";
 import CustomerDetails from "./pages/dashboard/CustomerDetails"; // ✅ already imported
 import Finance from "./pages/dashboard/Finance";
-import Offers from "./pages/dashboard/Offers";
+import Offers from "./pages/dashboard/OffersAndBanners";
 import AdminManagement from "./pages/dashboard/AdminManagement";
 import Settings from "./pages/dashboard/Settings";
+import BannerDetails from "./pages/dashboard/BannerDetails";
 
 import Home from "./pages/Home/Home";
 import Navbar from "./pages/Navbar/Navbar";
@@ -47,6 +48,10 @@ const App = () => {
 
           <Route path="finance" element={<Finance />} />
           <Route path="offers" element={<Offers />} />
+
+          <Route path="banners/:bannerId" element={<BannerDetails />} />
+                   
+
           <Route path="admin-management" element={<AdminManagement />} />
           <Route path="settings" element={<Settings />} />
         </Route>
