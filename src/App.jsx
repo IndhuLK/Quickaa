@@ -14,6 +14,7 @@ import Offers from "./pages/dashboard/OffersAndBanners";
 import AdminManagement from "./pages/dashboard/AdminManagement";
 import Settings from "./pages/dashboard/Settings";
 import BannerDetails from "./pages/dashboard/BannerDetails";
+import CampaignDetails from "./pages/dashboard/CampaginDetails";
 
 import Home from "./pages/Home/Home";
 import Navbar from "./pages/Navbar/Navbar";
@@ -50,6 +51,7 @@ const App = () => {
           <Route path="offers" element={<Offers />} />
 
           <Route path="banners/:bannerId" element={<BannerDetails />} />
+          <Route path="campaigns/:campaignId" element={<CampaignDetails />} />
                    
 
           <Route path="admin-management" element={<AdminManagement />} />

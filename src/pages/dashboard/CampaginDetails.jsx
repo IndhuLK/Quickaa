@@ -34,10 +34,10 @@ const CampaignDetails = () => {
                 {[1, 2].map((_, i) => (
                   <div
                     key={i}
-                    className="bg-white border rounded-lg p-2 w-[220px]"
+                    className="bg-white  rounded-lg p-2 w-[220px]"
                   >
                     <img
-                      src="https://images.unsplash.com/photo-1601924582975-7aa0c33b0f1f"
+                      src=""
                       alt="Banner"
                       className="w-full h-[100px] object-cover rounded-md mb-2"
                     />
@@ -62,9 +62,9 @@ const CampaignDetails = () => {
                 🎟 Coupons
               </h4>
 
-              <div className="bg-white border rounded-lg p-3 flex gap-4 items-center">
+              <div className="bg-white  rounded-lg p-3 flex gap-4 items-center">
                 <img
-                  src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe"
+                  src=""
                   alt="Coupon"
                   className="w-[160px] h-[90px] object-cover rounded-md"
                 />
@@ -84,9 +84,9 @@ const CampaignDetails = () => {
                 🔥 Offers
               </h4>
 
-              <div className="bg-white border rounded-lg p-3 flex gap-4 items-center">
+              <div className="bg-white  rounded-lg p-3 flex gap-4 items-center">
                 <img
-                  src="https://images.unsplash.com/photo-1601924582975-7aa0c33b0f1f"
+                  src=""
                   alt="Offer"
                   className="w-[160px] h-[90px] object-cover rounded-md"
                 />
@@ -129,20 +129,20 @@ const CampaignDetails = () => {
             </div>
 
             {/* ===== AUDIT INFORMATION ===== */}
-            <div className="border rounded-lg p-4 text-xs">
+            <div className="border border-gray-400 p-4 text-xs space-y-4">
               <h4 className="text-sm font-semibold text-rose-600 mb-3">
                 📝 Audit Information
               </h4>
 
-              <p className="mb-2">
+              <p className="">
                 <span className="font-medium">Created By:</span>{" "}
                 Marketing Admin – Priya
               </p>
-              <p className="mb-2">
+              <p className="">
                 <span className="font-medium">Created On:</span>{" "}
                 08 Jan 2026
               </p>
-              <p className="mb-2">
+              <p className="">
                 <span className="font-medium">Last Updated:</span>{" "}
                 10 Jan 2026
               </p>
@@ -153,20 +153,20 @@ const CampaignDetails = () => {
             </div>
 
             {/* ===== PERFORMANCE METRICS ===== */}
-            <div className="border rounded-lg p-4 text-xs">
+            <div className="border border-gray-400 rounded-lg p-4 text-xs space-y-4">
               <h4 className="text-sm font-semibold text-rose-600 mb-3">
                 📊 Performance Metrics
               </h4>
 
-              <p className="mb-2">
+              <p >
                 <span className="font-medium">Impressions:</span>{" "}
                 3,25,000
               </p>
-              <p className="mb-2">
+              <p >
                 <span className="font-medium">Clicks:</span>{" "}
                 42,800
               </p>
-              <p className="mb-2">
+              <p >
                 <span className="font-medium">Orders:</span>{" "}
                 9,340
               </p>

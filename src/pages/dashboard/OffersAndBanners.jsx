@@ -12,14 +12,28 @@ const OffersAndBanners = () => {
   /* =========================
      MODAL CONTROL
      ========================= */
-  const [modalType, setModalType] = useState(null); // "banner" | "campaign" | null
+  const [modalType, setModalType] = useState(null); // banner | campaign
 
   /* =========================
      CARDS STATE
      ========================= */
   const [cards, setCards] = useState([
+    // ✅ 1️⃣ BANNER CARD
     {
       id: "BN-2045",
+      type: "banner",
+      created: "Jan 08, 2026",
+      status: "Live",
+      section: "Customer App + Home",
+      category: "Festival",
+      campaign: "",
+      duration: "Start: Jan 13 – End: Jan 16",
+    },
+
+    // ✅ 2️⃣ CAMPAIGN CARD
+    {
+      id: "CP-2026",
+      type: "campaign",
       created: "Jan 08, 2026",
       status: "Live",
       section: "Customer App + Home",
@@ -27,53 +41,71 @@ const OffersAndBanners = () => {
       campaign: "Pongal 2026",
       duration: "Start: Jan 13 – End: Jan 16",
     },
+
+    // ✅ 3️⃣ CAMPAIGN CARD
+    {
+      id: "CP-3098",
+      type: "campaign",
+      created: "Jan 08, 2026",
+      status: "Live",
+      section: "Delivery Partner App + Home",
+      category: "Festival",
+      campaign: "Pongal 2026",
+      duration: "Start: Jan 13 – End: Jan 16",
+    },
   ]);
 
   /* =========================
-     ADD NEW BANNER
+     ADD BANNER
      ========================= */
   const handleAddBanner = (formData) => {
-    const bannerId = `BN-${Math.floor(1000 + Math.random() * 9000)}`;
+    const id = `BN-${Math.floor(1000 + Math.random() * 9000)}`;
 
-    const newCard = {
-      id: bannerId,
-      created: new Date().toLocaleDateString("en-GB", {
-        day: "2-digit",
-        month: "short",
-        year: "numeric",
-      }),
-      status: "Live",
-      section: formData.app,
-      category: "-",
-      campaign: "",
-      duration: `Start: ${formData.startDate} – End: ${formData.endDate}`,
-    };
+    setCards((prev) => [
+      {
+        id,
+        type: "banner",
+        created: new Date().toLocaleDateString("en-GB", {
+          day: "2-digit",
+          month: "short",
+          year: "numeric",
+        }),
+        status: "Live",
+        section: formData.app,
+        category: "-",
+        campaign: "",
+        duration: `Start: ${formData.startDate} – End: ${formData.endDate}`,
+      },
+      ...prev,
+    ]);
 
-    setCards((prev) => [newCard, ...prev]);
     setModalType(null);
   };
 
   /* =========================
-     ADD NEW CAMPAIGN
+     ADD CAMPAIGN
      ========================= */
   const handleAddCampaign = (campaignData) => {
-    const campaignId = `CP-${Math.floor(1000 + Math.random() * 9000)}`;
+    const id = `CP-${Math.floor(1000 + Math.random() * 9000)}`;
 
-    const newCampaignCard = {
-      id: campaignId,
-      created: new Date().toLocaleDateString("en-GB", {
-        day: "2-digit",
-        month: "short",
-        year: "numeric",
-      }),
-      status: "Live",
-      section: "Campaign",
-      category: "-",
-      campaign: campaignData.title,
-      duration: `Start: ${campaignData.startDate} – End: ${campaignData.endDate}`,
-    };
+    setCards((prev) => [
+      {
+        id,
+        type: "campaign",
+        created: new Date().toLocaleDateString("en-GB", {
+          day: "2-digit",
+          month: "short",
+          year: "numeric",
+        }),
+        status: "Live",
+        section: "Customer App + Home",
+        category: "Festival",
+        campaign: campaignData.title,
+        duration: `Start: ${campaignData.startDate} – End: ${campaignData.endDate}`,
+      },
+      ...prev,
+    ]);
 
-    setCards((prev) => [newCampaignCard, ...prev]);
     setModalType(null);
   };
 
@@ -112,6 +144,7 @@ const OffersAndBanners = () => {
             key={index}
             className="w-[300px] bg-white border border-red-200 rounded-xl shadow-sm overflow-hidden"
           >
+            {/* Header */}
             <div className="p-3 text-[11px] text-gray-600 flex justify-between">
               <span>
                 Created:{" "}
@@ -124,10 +157,12 @@ const OffersAndBanners = () => {
               </span>
             </div>
 
+            {/* Preview */}
             <div className="w-full h-[120px] bg-gray-100 flex items-center justify-center text-[11px] text-gray-400">
               Preview
             </div>
 
+            {/* Content */}
             <div className="p-3 space-y-1 text-[11px] text-gray-700">
               <p className="bg-pink-100 px-2 py-1 rounded">
                 <span className="font-medium">Section:</span>{" "}
@@ -151,10 +186,13 @@ const OffersAndBanners = () => {
               </p>
             </div>
 
+            {/* Action */}
             <div className="p-3">
               <button
                 onClick={() =>
-                  navigate(`/dashboard/banners/${item.id}`)
+                  item.type === "banner"
+                    ? navigate(`/dashboard/banners/${item.id}`)
+                    : navigate(`/dashboard/campaigns/${item.id}`)
                 }
                 className="w-full bg-red-500 text-white text-xs py-2 rounded-md hover:bg-red-600"
               >
