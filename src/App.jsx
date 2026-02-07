@@ -21,7 +21,7 @@ import Settings from "./pages/dashboard/Settings";
 
 import DashboardHome from "./pages/dashboard/DashboardHome";
 import BannerDetails from "./pages/dashboard/BannerDetails";
-import CampaignDetails from "./pages/dashboard/CampaginDetails";
+import CampaignDetails from "./pages/dashboard/CampaignDetails";
 
 import Home from "./pages/Home/Home";
 import Navbar from "./pages/Navbar/Navbar";
@@ -41,7 +41,7 @@ const App = () => {
   const isAdminLogin = location.pathname === "/admin-login";
 
   return (
-   <>
+    <>
       {!isAdminLogin && <Navbar />}
 
       <Routes>
