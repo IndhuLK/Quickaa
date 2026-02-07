@@ -1,7 +1,7 @@
-import React, { useState } from "react";
+import React, { useState,useEffect } from "react";
 import { Upload, Calendar } from "lucide-react";
 
-const BannerDetailsForm = () => {
+const BannerDetailsForm = ({onSubmit,initialData}) => {
   const [form, setForm] = useState({
     title: "",
     notes: "",
@@ -13,6 +13,26 @@ const BannerDetailsForm = () => {
     autoExpire: true,
     bannerFile: null,
   });
+  useEffect(() => {
+  if (!initialData) return;
+
+  setForm({
+    title: initialData.title || "",
+    notes: initialData.notes || "",
+    app: initialData.app || "",
+    placement: initialData.placement || [],
+    clickAction: initialData.clickAction || "",
+    startDate: initialData.startDate || "",
+    endDate: initialData.endDate || "",
+    autoExpire:
+      initialData.autoExpire !== undefined
+        ? initialData.autoExpire
+        : true,
+    bannerFile: null, // file cannot be prefilled
+  });
+}, [initialData]);
+
+
 
   const handleCheckbox = (field, value) => {
     setForm((prev) => ({
@@ -21,6 +41,9 @@ const BannerDetailsForm = () => {
         ? prev[field].filter((v) => v !== value)
         : [...prev[field], value],
     }));
+  };
+  const handleSubmit = () => {
+    onSubmit(form);
   };
 
   return (
@@ -136,10 +159,10 @@ const BannerDetailsForm = () => {
               <input
                 type="checkbox"
                 className="accent-red-500"
-                onChange={() =>
-                  handleCheckbox("placement", item)
-                }
+                checked={form.placement.includes(item)}
+                onChange={() => handleCheckbox("placement", item)}
               />
+
               {item}
             </label>
           ))}
@@ -163,13 +186,15 @@ const BannerDetailsForm = () => {
           ].map((item) => (
             <label key={item} className="flex items-center gap-2">
               <input
-                type="checkbox"
+                type="radio"
                 name="action"
                 className="accent-red-500"
+                checked={form.clickAction === item}
                 onChange={() =>
                   setForm({ ...form, clickAction: item })
                 }
-              />
+/>
+
               {item}
             </label>
           ))}
@@ -269,7 +294,10 @@ const BannerDetailsForm = () => {
 
 
       {/* ===== SUBMIT ===== */}
-      <button className="w-full bg-red-500 text-white text-xs py-2 rounded-md hover:bg-red-600">
+      <button 
+      className="w-full bg-red-500 text-white text-xs py-2 rounded-md hover:bg-red-600"
+      onClick={handleSubmit}
+      >
         Publish Now
       </button>
     </div>

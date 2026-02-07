@@ -1,6 +1,6 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 
-const CampaignDetailsForm = ({ onSubmit }) => {
+const CampaignDetailsForm = ({ onSubmit, initialData }) => {
   /* =========================
      STATE
      ========================= */
@@ -15,6 +15,35 @@ const CampaignDetailsForm = ({ onSubmit }) => {
   const [banners, setBanners] = useState([]);
   const [coupons, setCoupons] = useState([]);
   const [offers, setOffers] = useState([]);
+
+  /* =========================
+     PREFILL WHEN EDITING
+     ========================= */
+  useEffect(() => {
+    if (initialData) {
+      setCampaign({
+        title: initialData.title || "",
+        description: initialData.description || "",
+        startDate: initialData.startDate || "",
+        endDate: initialData.endDate || "",
+        autoExpire:
+          initialData.autoExpire !== undefined
+            ? initialData.autoExpire
+            : true,
+      });
+
+     setBanners((prev) =>
+  initialData.banners?.length ? initialData.banners : prev
+);
+setCoupons((prev) =>
+  initialData.coupons?.length ? initialData.coupons : prev
+);
+setOffers((prev) =>
+  initialData.offers?.length ? initialData.offers : prev
+);
+
+    }
+  }, [initialData]);
 
   /* =========================
      FILE UPLOAD HANDLER
@@ -53,7 +82,6 @@ const CampaignDetailsForm = ({ onSubmit }) => {
             setCampaign({ ...campaign, title: e.target.value })
           }
           className="w-full mt-1 border border-gray-400 rounded-md px-3 py-2 text-xs"
-         
         />
       </div>
 
@@ -66,10 +94,12 @@ const CampaignDetailsForm = ({ onSubmit }) => {
           type="text"
           value={campaign.description}
           onChange={(e) =>
-            setCampaign({ ...campaign, description: e.target.value })
+            setCampaign({
+              ...campaign,
+              description: e.target.value,
+            })
           }
-          className="w-full mt-1 border border-gray-400  rounded-md px-3 py-2 text-xs"
-          
+          className="w-full mt-1 border border-gray-400 rounded-md px-3 py-2 text-xs"
         />
       </div>
 
@@ -80,46 +110,58 @@ const CampaignDetailsForm = ({ onSubmit }) => {
         </label>
 
         <div className="space-y-3 mt-2">
-          {/* Start Date & Time */}
-                  <div className="relative">
-                      <input
-                          type="datetime-local"
-                          value={campaign.startDate}
-                          onChange={(e) =>
-                              setCampaign({ ...campaign, startDate: e.target.value })
-                          }
-                          className={`w-full h-[42px] border border-gray-400 rounded-md px-3 text-xs
-      
-      ${campaign.startDate ? "text-gray-800" : "text-transparent"}`}
-                      />
+          {/* Start Date */}
+          <div className="relative">
+            <input
+              type="datetime-local"
+              value={campaign.startDate}
+              onChange={(e) =>
+                setCampaign({
+                  ...campaign,
+                  startDate: e.target.value,
+                })
+              }
+              className={`w-full h-[42px] border border-gray-400 rounded-md px-3 text-xs
+                ${
+                  campaign.startDate
+                    ? "text-gray-800"
+                    : "text-transparent"
+                }`}
+            />
 
-                      {!campaign.startDate && (
-                          <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-xs pointer-events-none">
-                              Start Date & Time *
-                          </span>
-                      )}
-                  </div>
+            {!campaign.startDate && (
+              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-xs pointer-events-none">
+                Start Date & Time *
+              </span>
+            )}
+          </div>
 
-                  <div className="relative">
-                      <input
-                          type="datetime-local"
-                          value={campaign.endDate}
-                          onChange={(e) =>
-                              setCampaign({ ...campaign, endDate: e.target.value })
-                          }
-                          disabled={!campaign.autoExpire}
-                          className={`w-full h-[42px] border border-gray-400 rounded-md px-3 text-xs
-      
-      ${campaign.endDate ? "text-gray-800" : "text-transparent"}`}
-                      />
+          {/* End Date */}
+          <div className="relative">
+            <input
+              type="datetime-local"
+              value={campaign.endDate}
+              onChange={(e) =>
+                setCampaign({
+                  ...campaign,
+                  endDate: e.target.value,
+                })
+              }
+              disabled={!campaign.autoExpire}
+              className={`w-full h-[42px] border border-gray-400 rounded-md px-3 text-xs
+                ${
+                  campaign.endDate
+                    ? "text-gray-800"
+                    : "text-transparent"
+                }`}
+            />
 
-                      {!campaign.endDate && (
-                          <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-xs pointer-events-none">
-                              End Date & Time *
-                          </span>
-                      )}
-                  </div>
-
+            {!campaign.endDate && (
+              <span className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 text-xs pointer-events-none">
+                End Date & Time *
+              </span>
+            )}
+          </div>
         </div>
       </div>
 
@@ -141,14 +183,21 @@ const CampaignDetailsForm = ({ onSubmit }) => {
             }
             className="sr-only"
           />
+
           <div
             className={`w-9 h-5 rounded-full transition-colors
-              ${campaign.autoExpire ? "bg-red-500" : "bg-gray-300"}`}
+              ${
+                campaign.autoExpire
+                  ? "bg-red-500"
+                  : "bg-gray-300"
+              }`}
           />
           <div
             className={`absolute left-0.5 top-0.5 w-4 h-4 bg-white rounded-full shadow
               transition-transform
-              ${campaign.autoExpire ? "translate-x-4" : ""}`}
+              ${
+                campaign.autoExpire ? "translate-x-4" : ""
+              }`}
           />
         </label>
       </div>
@@ -160,7 +209,8 @@ const CampaignDetailsForm = ({ onSubmit }) => {
         </label>
 
         <p className="text-[10px] text-gray-400 mb-2">
-          Recommended size: 1080 × 400 px | JPG, PNG | Max size: 2 MB
+          Recommended size: 1080 × 400 px | JPG, PNG | Max size:
+          2 MB
         </p>
 
         {/* Add Banner */}
@@ -172,7 +222,7 @@ const CampaignDetailsForm = ({ onSubmit }) => {
             className="hidden"
             onChange={(e) => handleUpload(e, "banner")}
           />
-          <div className="w-full bg-red-300 hover:bg-red-500  hover:text-white text-xs py-2 rounded-md mb-2 text-center cursor-pointer">
+          <div className="w-full bg-red-300 hover:bg-red-500 hover:text-white text-xs py-2 rounded-md mb-2 text-center cursor-pointer">
             + Add Banner
           </div>
         </label>
