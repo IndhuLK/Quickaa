@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import DateSelector from "./DateSelector";
 import CustomerGrowthTrend from "./CustomerGrowthTrend";
 import { useNavigate } from "react-router-dom";
+import { useCollection } from "../../hooks/useCollection";
 import {
   Filter,
   Download,
@@ -54,9 +55,8 @@ const CardViewToggle = ({ enabled, onChange }) => {
   return (
     <div className="flex items-center gap-2">
       <span
-        className={`text-[10px] font-medium ${
-          enabled ? "text-red-500" : "text-gray-400"
-        }`}
+        className={`text-[10px] font-medium ${enabled ? "text-red-500" : "text-gray-400"
+          }`}
       >
         Card View
       </span>
@@ -90,26 +90,24 @@ const Customers = () => {
   const navigate = useNavigate();
   const [isCardView, setIsCardView] = useState(true);
 
-  /* =========================
-     STATIC CUSTOMER DATA
-     ========================= */
-  const customers = Array.from({ length: 18 }, (_, i) => ({
-    id: "C-20314",
-    name: "Rahul Sharma",
-    status: ["Active", "Inactive", "Flagged", "Blocked", "New", "Returning"][i % 6],
+  // Fetch from 'users' collection
+  const { documents: users } = useCollection('users');
 
-    phone: "+91 9XXXXXX320",
-    email: "sparavind@gmail.com",
-    joined: "18 Sep 2025",
-
-    orders: 24,
-    completed: 22,
-    cancelled: 2,
-    spent: "₹12,450",
-    avgOrder: "₹519",
-
-    lastOrder: ["Today", "Yesterday", "14 days ago"][i % 3],
-  }));
+  // Map and Filter (assuming we want only customers, but for now showing all users or filtered by role if field exists)
+  const customers = users ? users.map(u => ({
+    id: u.id.substring(0, 8).toUpperCase(),
+    // DB fields fallback
+    name: u.displayName || u.name || "Unknown User",
+    status: u.status || "Active",
+    phone: u.phoneNumber || "N/A",
+    email: u.email || "N/A",
+    orders: u.ordersCount || 0,
+    spent: `₹${u.totalSpent || 0}`,
+    // Simple date logic for lastOrder
+    lastOrder: u.lastOrderDate ? new Date(u.lastOrderDate.toDate()).toLocaleDateString() : "Never",
+    // Pass full object for details
+    raw: u
+  })) : [];
 
   return (
     <div className="p-4 md:p-6 bg-slate-50 min-h-screen">
@@ -119,14 +117,14 @@ const Customers = () => {
           Customer growth trend
         </h3>
 
-       <button> <CardViewToggle
+        <button> <CardViewToggle
           enabled={isCardView}
           onChange={setIsCardView}
         /></button>
       </div>
 
       {/* ===== GROWTH TREND ===== */}
-      <CustomerGrowthTrend />
+      <CustomerGrowthTrend users={users || []} />
 
       {/* ===== ACTION BAR ===== */}
       <div className="flex justify-end items-center gap-2 md:gap-3 mb-4 flex-wrap">
@@ -144,64 +142,65 @@ const Customers = () => {
       </div>
 
       {/* ===== CUSTOMERS GRID (CARD VIEW) ===== */}
-      
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-          {customers.map((c, i) => {
-            const statusMeta =
-              STATUS_CONFIG[c.status] || STATUS_CONFIG.Inactive;
 
-            return (
-              <div
-                key={i}
-                className="bg-[#FFF9E9] border border-yellow-100 rounded-xl p-3"
-              >
-                {/* Header */}
-                <div className="flex justify-between items-start mb-1">
-                  <span className="text-[11px] text-gray-500">{c.id}</span>
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+        {customers.map((c, i) => {
+          const statusMeta =
+            STATUS_CONFIG[c.status] || STATUS_CONFIG.Inactive;
 
-                  <span
-                    className={`text-[10px] px-2 py-0.5 rounded-full flex items-center gap-1 ${statusMeta.className}`}
-                  >
-                    {statusMeta.icon}
-                    {statusMeta.label}
-                  </span>
-                </div>
+          return (
+            <div
+              key={i}
+              className="bg-[#FFF9E9] border border-yellow-100 rounded-xl p-3"
+            >
+              {/* Header */}
+              <div className="flex justify-between items-start mb-1">
+                <span className="text-[11px] text-gray-500">{c.id}</span>
 
-                {/* Name */}
-                <p className="text-sm font-medium text-blue-600 mb-2">
-                  {c.name}
-                </p>
-
-                {/* Info */}
-                <div className="text-[11px] text-gray-600 space-y-1">
-                  <p>
-                    Orders <span className="float-right">{c.orders}</span>
-                  </p>
-                  <p>
-                    Spend <span className="float-right">{c.spent}</span>
-                  </p>
-                  <p>
-                    Last Order{" "}
-                    <span className="float-right">{c.lastOrder}</span>
-                  </p>
-                </div>
-
-                {/* Action */}
-                <button
-                  onClick={() =>
-                    navigate(`/admin/customers/${c.id}`, {
-                      state: c,
-                    })
-                  }
-                  className="mt-3 w-full bg-rose-500 text-white text-xs py-1.5 rounded-full hover:bg-rose-600"
+                <span
+                  className={`text-[10px] px-2 py-0.5 rounded-full flex items-center gap-1 ${statusMeta.className}`}
                 >
-                  View Profile
-                </button>
+                  {statusMeta.icon}
+                  {statusMeta.label}
+                </span>
               </div>
-            );
-          })}
-        </div>
-      
+
+              {/* Name */}
+              <p className="text-sm font-medium text-blue-600 mb-2 truncate">
+                {c.name}
+              </p>
+
+              {/* Info */}
+              <div className="text-[11px] text-gray-600 space-y-1">
+                <p>
+                  Orders <span className="float-right">{c.orders}</span>
+                </p>
+                <p>
+                  Spend <span className="float-right">{c.spent}</span>
+                </p>
+                <p>
+                  Last Order{" "}
+                  <span className="float-right">{c.lastOrder}</span>
+                </p>
+              </div>
+
+              {/* Action */}
+              <button
+                onClick={() =>
+                  navigate(`/admin/customers/${c.raw.id}`, {
+                    state: c, // Pass transformed data + raw
+                  })
+                }
+                className="mt-3 w-full bg-rose-500 text-white text-xs py-1.5 rounded-full hover:bg-rose-600"
+              >
+                View Profile
+              </button>
+            </div>
+          );
+        })}
+        {customers.length === 0 && <p className="text-gray-400 text-sm col-span-full text-center py-10">No customers found</p>}
+      </div>
+
     </div>
   );
 };

@@ -2,16 +2,68 @@ import React from 'react';
 import { Filter, Eye, Clock, MapPin, Star } from 'lucide-react';
 import DateSelector from './DateSelector';
 
+import { useCollection } from '../../hooks/useCollection';
+
 const LiveOrders = () => {
-  // Mock Data for Order Cards
-  const liveOrders = [
-    { id: "#FD2341", type: "New", color: "bg-orange-600", border: "border-orange-600", status: "New", restaurant: "Pizza Hub", customer: "Rahul S", time: "Ordered 2 mins ago", location: "Indiranagar", payment: "Online Payment", amount: "₹460", actions: ["Assign Partner"] },
-    { id: "#FD2341", type: "Preparing", color: "bg-amber-500", border: "border-amber-500", status: "Preparing", restaurant: "Pizza Hub", customer: "Rahul S", time: "Prep Time: 12/20 mins", location: "Indiranagar", payment: "Online Payment", amount: "₹460", note: "Partner Not Assigned (Expected Pickup: 10 min)", actions: ["Assign Partner", "Notify Restaurant"] },
-    { id: "#FD2341", type: "Out for Delivery", color: "bg-sky-500", border: "border-sky-500", status: "Out for Delivery", restaurant: "Pizza Hub", customer: "Rahul S", partner: "Arun", rating: 4, time: "ETA: 8 mins", location: "Indiranagar", distance: "2.4 km", payment: "Online Payment", amount: "₹460", actions: ["Track Partner", "Contact Partner"] },
-    { id: "#FD2341", type: "Out for Delivery", color: "bg-sky-500", border: "border-sky-500", status: "Out for Delivery", restaurant: "Pizza Hub", customer: "Rahul S", partner: "Arun", rating: 5, time: "ETA: 8 mins", location: "Indiranagar", distance: "2.4 km", payment: "Online Payment", amount: "₹460", actions: ["Track Partner", "Contact Partner"] },
-    { id: "#FD2341", type: "Delayed", color: "bg-rose-500", border: "border-rose-500", status: "Delayed", restaurant: "Pizza Hub", customer: "Rahul S", partner: "Arun", rating: 4, time: "ETA: 8 mins", location: "Indiranagar", distance: "2.4 km", payment: "Online Payment", amount: "₹460", delayReason: "Partner unavailable. Delay: 12 mins", actions: ["Reassign Partner", "Escalate"] },
-    { id: "#FD2341", type: "Preparing", color: "bg-amber-500", border: "border-amber-500", status: "Preparing", restaurant: "Pizza Hub", customer: "Rahul S", time: "Prep Time: 12/20 mins", location: "Indiranagar", payment: "Online Payment", amount: "₹460", note: "Partner Not Assigned (Expected Pickup: 10 min)", actions: ["Assign Partner", "Notify Restaurant"] },
-  ];
+  const { documents: orders } = useCollection('orders');
+
+  // Filter for live orders
+  const validStatuses = ['Placed', 'Confirmed', 'Preparing', 'Ready for Delivery', 'Out for Delivery', 'Delayed'];
+
+  const liveOrdersData = orders
+    ? orders.filter(o => validStatuses.includes(o.status))
+    : [];
+
+  // Summary Counts
+  const counts = {
+    new: liveOrdersData.filter(o => ['Placed', 'Confirmed'].includes(o.status)).length,
+    preparing: liveOrdersData.filter(o => o.status === 'Preparing').length,
+    out: liveOrdersData.filter(o => ['Out for Delivery', 'Ready for Delivery'].includes(o.status)).length,
+    delayed: liveOrdersData.filter(o => o.status === 'Delayed').length
+  };
+
+  // Map to View Model
+  const liveOrders = liveOrdersData.map(order => {
+    let type = order.status;
+    let color = "bg-gray-500";
+    let border = "border-gray-500";
+    let actions = [];
+
+    // Simple logic for UI properties based on status
+    if (['Placed', 'Confirmed'].includes(order.status)) {
+      type = "New"; color = "bg-orange-600"; border = "border-orange-600";
+      actions = ["Assign Partner", "View Details"];
+    } else if (order.status === 'Preparing') {
+      type = "Preparing"; color = "bg-amber-500"; border = "border-amber-500";
+      actions = ["Track Progress", "Notify Partner"];
+    } else if (['Out for Delivery', 'Ready for Delivery'].includes(order.status)) {
+      type = "Out for Delivery"; color = "bg-sky-500"; border = "border-sky-500";
+      actions = ["Track Partner", "Contact Customer"];
+    } else if (order.status === 'Delayed') {
+      type = "Delayed"; color = "bg-rose-500"; border = "border-rose-500";
+      actions = ["Escalate", "Reassign"];
+    }
+
+    return {
+      id: order.id.substring(0, 8).toUpperCase(),
+      type: type,
+      color: color,
+      border: border,
+      status: order.status,
+      restaurant: order.restaurantName || "Unknown Restaurant",
+      customer: order.customerName || "Unknown Customer",
+      partner: order.deliveryPartnerName,
+      rating: order.rating || 0,
+      time: order.createdAt ? new Date(order.createdAt.toDate()).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'Just now',
+      location: order.deliveryAddress || "Unknown Location",
+      payment: order.paymentMethod || "COD",
+      amount: `₹${order.totalAmount || 0}`,
+      note: order.note,
+      delayReason: order.delayReason,
+      actions: actions // Dynamic actions
+    };
+  });
+
 
   return (
     <div className="p-6 bg-slate-50 min-h-screen font-sans">
@@ -30,10 +82,10 @@ const LiveOrders = () => {
 
       {/* Status Summary Bar */}
       <div className="grid grid-cols-4 gap-4 mb-8 border border-emerald-100 bg-white p-4 rounded-xl shadow-sm">
-        <StatusSummary dot="bg-orange-500" label="New Orders" count="12" />
-        <StatusSummary dot="bg-amber-400" label="Preparing" count="25" />
-        <StatusSummary dot="bg-blue-500" label="Out for Delivery" count="17" />
-        <StatusSummary dot="bg-rose-500" label="Delayed" count="3" />
+        <StatusSummary dot="bg-orange-500" label="New Orders" count={counts.new} />
+        <StatusSummary dot="bg-amber-400" label="Preparing" count={counts.preparing} />
+        <StatusSummary dot="bg-blue-500" label="Out for Delivery" count={counts.out} />
+        <StatusSummary dot="bg-rose-500" label="Delayed" count={counts.delayed} />
       </div>
 
       {/* Orders Grid */}
@@ -45,10 +97,10 @@ const LiveOrders = () => {
               items-center gap-1 ${order.color}`}>
               <div className="w-2 h-2 rounded-full bg-white/40"></div> {order.status}
             </div>
-            
+
             {/* Order Card */}
             <div
-  className={`bg-white rounded-2xl overflow-hidden border shadow-sm
+              className={`bg-white rounded-2xl overflow-hidden border shadow-sm
    ${order.border} h-full flex flex-col`}>
 
               {/* Card Header */}

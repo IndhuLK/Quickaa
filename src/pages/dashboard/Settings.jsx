@@ -1,39 +1,55 @@
 import React, { useState } from "react";
+import { useCollection } from "../../hooks/useCollection";
 import { Search, Bell, HelpCircle, ChevronRight, Settings as SettingsIcon, Megaphone, CreditCard, Users } from "lucide-react";
 
 const Settings = () => {
   const [searchQuery, setSearchQuery] = useState("");
 
-  const settingCards = [
+  // Fetch admins for dynamic count
+  const { documents: admins } = useCollection('admins');
+  const adminCount = admins ? admins.length : 0;
+
+  const { documents: fetchedSettings } = useCollection('settings');
+
+  const iconMap = {
+    SettingsIcon: <SettingsIcon className="text-blue-600" size={24} />,
+    Megaphone: <Megaphone className="text-[#e22e32]" size={24} />,
+    CreditCard: <CreditCard className="text-yellow-600" size={24} />,
+    Users: <Users className="text-pink-600" size={24} />
+  };
+
+  const defaultSettings = [
     {
       id: "app",
       title: "App Configuration",
       desc: "Control core behavior of all apps",
-      icon: <SettingsIcon className="text-blue-600" size={24} />,
+      icon: "SettingsIcon",
       options: ["Customer app", "Restaurant app", "Delivery Partner app"]
     },
     {
       id: "notify",
       title: "Notification Rules",
       desc: "Control communication triggers and channels for all apps",
-      icon: <Megaphone className="text-[#e22e32]" size={24} />,
+      icon: "Megaphone",
       options: ["Customer app", "Restaurant app", "Delivery Partner app"]
     },
     {
       id: "pay",
       title: "Payment Configuration",
       desc: "Control communication triggers and channels for all apps",
-      icon: <CreditCard className="text-yellow-600" size={24} />,
+      icon: "CreditCard",
       options: ["Customer Payments", "Restaurant Settlements", "Delivery Partner Payouts"]
     },
     {
       id: "employee",
       title: "Employee Management",
-      desc: "Control communication triggers and channels for all apps",
-      icon: <Users className="text-pink-600" size={24} />,
+      desc: `${adminCount} active employees managing the platform`,
+      icon: "Users",
       options: ["Access Control", "Roles", "Departments"]
     }
   ];
+
+  const settingCards = fetchedSettings && fetchedSettings.length > 0 ? fetchedSettings : defaultSettings;
 
   return (
     <div className="p-4 md:p-8 bg-white min-h-screen pt-24">
@@ -73,7 +89,7 @@ const Settings = () => {
             <div key={card.id} className="bg-[#fff1f1] border border-pink-100 rounded-[2rem] p-6 flex items-center justify-between group hover:shadow-lg transition-all duration-300">
               <div className="flex items-center gap-6">
                 <div className="w-16 h-16 bg-white rounded-2xl flex items-center justify-center shadow-sm border border-pink-50">
-                  {card.icon}
+                  {typeof card.icon === 'string' ? (iconMap[card.icon] || <SettingsIcon className="text-gray-400" />) : card.icon}
                 </div>
                 <div>
                   <h3 className="text-xl font-black text-black mb-1">{card.title}</h3>

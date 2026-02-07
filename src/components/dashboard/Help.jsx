@@ -1,31 +1,51 @@
 import React, { useState } from "react";
-import { 
-  Search, 
-  MessageCircle, 
-  Phone, 
-  Mail, 
-  ChevronRight, 
-  ShoppingBag, 
-  Wallet, 
-  User, 
-  Truck 
+import { useCollection } from "../../hooks/useCollection";
+import {
+  Search,
+  MessageCircle,
+  Phone,
+  Mail,
+  ChevronRight,
+  ShoppingBag,
+  Wallet,
+  User,
+  Truck
 } from "lucide-react";
 
 const Help = () => {
   const [searchQuery, setSearchQuery] = useState("");
 
-  const categories = [
-    { id: 1, title: "Order Issues", icon: <ShoppingBag className="text-rose-500" />, desc: "Track, cancel or change orders" },
-    { id: 2, title: "Payments", icon: <Wallet className="text-rose-500" />, desc: "Refunds and payment failures" },
-    { id: 3, title: "Account", icon: <User className="text-rose-500" />, desc: "Manage profile and security" },
-    { id: 4, title: "Delivery", icon: <Truck className="text-rose-500" />, desc: "Partner and timing queries" },
+  // Fetch from Firestore
+  const { documents: fetchedCategories } = useCollection('help_categories');
+  const { documents: fetchedFaqs } = useCollection('faqs');
+
+  // Icon Mapping
+  const iconMap = {
+    ShoppingBag: <ShoppingBag className="text-rose-500" />,
+    Wallet: <Wallet className="text-rose-500" />,
+    User: <User className="text-rose-500" />,
+    Truck: <Truck className="text-rose-500" />,
+    MessageCircle: <MessageCircle className="text-rose-500" />,
+    Phone: <Phone className="text-rose-500" />,
+    Mail: <Mail className="text-rose-500" />
+  };
+
+  const defaultCategories = [
+    { id: 1, title: "Order Issues", icon: "ShoppingBag", desc: "Track, cancel or change orders" },
+    { id: 2, title: "Payments", icon: "Wallet", desc: "Refunds and payment failures" },
+    { id: 3, title: "Account", icon: "User", desc: "Manage profile and security" },
+    { id: 4, title: "Delivery", icon: "Truck", desc: "Partner and timing queries" },
   ];
 
-  const faqs = [
+  const defaultFaqs = [
     { q: "How do I track my Quickaa order?", a: "Go to 'Live Orders' in your dashboard and click on the specific Order ID." },
     { q: "What is the refund timeline?", a: "Refunds usually take 5-7 business days to reflect in your original payment method." },
     { q: "How to contact the delivery partner?", a: "Partner details are visible in the 'Order Details' page once assigned." },
   ];
+
+  // Merge/Use Data
+  const categories = fetchedCategories && fetchedCategories.length > 0 ? fetchedCategories : defaultCategories;
+  const faqs = fetchedFaqs && fetchedFaqs.length > 0 ? fetchedFaqs : defaultFaqs;
 
   return (
     <div className="p-4 md:p-8 bg-slate-50 min-h-screen">
@@ -34,8 +54,8 @@ const Help = () => {
         <h2 className="text-3xl font-black mb-4">How can we help you, Admin?</h2>
         <div className="max-w-xl mx-auto relative">
           <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-rose-500" size={20} />
-          <input 
-            type="text" 
+          <input
+            type="text"
             placeholder="Search for issues (e.g. refund, tracking)..."
             className="w-full py-4 pl-12 pr-4 rounded-2xl text-gray-800 outline-none shadow-sm"
             value={searchQuery}
@@ -52,7 +72,7 @@ const Help = () => {
             {categories.map((cat) => (
               <div key={cat.id} className="bg-white p-6 rounded-[2rem] border border-rose-100 hover:shadow-md transition-all cursor-pointer group flex items-center gap-5">
                 <div className="w-14 h-14 bg-rose-50 rounded-2xl flex items-center justify-center group-hover:bg-rose-500 group-hover:text-white transition-colors">
-                  {cat.icon}
+                  {typeof cat.icon === 'string' ? (iconMap[cat.icon] || <MessageCircle />) : cat.icon}
                 </div>
                 <div>
                   <h4 className="font-bold text-gray-800">{cat.title}</h4>

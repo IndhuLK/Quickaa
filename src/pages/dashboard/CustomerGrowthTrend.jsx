@@ -1,35 +1,55 @@
-import { Users, UserPlus, AlertTriangle, Ban,History  } from "lucide-react";
+import { Users, UserPlus, AlertTriangle, Ban, History } from "lucide-react";
 
-const chartData = [
-  { day: "Mon", value: 808 },
-  { day: "Tue", value: 1130 },
-  { day: "Wed", value: 130 },
-  { day: "Thu", value: 813 },
-  { day: "Fri", value: 1130 },
-  { day: "Sat", value: 813 },
-  { day: "Sun", value: 1130 },
-];
+export default function CustomerGrowthTrend({ users = [] }) {
+  // 1. Calculate Stats
+  const activeCount = users.filter(u => u.status === 'Active').length;
+  // New customers (e.g., joined in last 30 days)
+  const thirtyDaysAgo = new Date();
+  thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+  const newCount = users.filter(u => {
+    const joined = u.createdAt?.toDate ? u.createdAt.toDate() : new Date(u.joinedAt || 0);
+    return joined > thirtyDaysAgo;
+  }).length;
 
-const stats = [
-  { label: "Active Customers", value: 450, icon: Users, color: "text-green-600" },
-  { label: "New Customers", value: 125, icon: UserPlus, color: "text-purple-600" },
-  { label: "Flagged", value: 17, icon: AlertTriangle, color: "text-yellow-600" },
-  { label: "Blocked", value: 3, icon: Ban, color: "text-red-600" },
-];
+  const flaggedCount = users.filter(u => u.status === 'Flagged').length;
+  const blockedCount = users.filter(u => u.status === 'Blocked').length;
 
-export default function CustomerGrowthTrend() {
-  const maxValue = Math.max(...chartData.map((d) => d.value));
+  const stats = [
+    { label: "Active Customers", value: activeCount, icon: Users, color: "text-green-600" },
+    { label: "New Customers", value: newCount, icon: UserPlus, color: "text-purple-600" },
+    { label: "Flagged", value: flaggedCount, icon: AlertTriangle, color: "text-yellow-600" },
+    { label: "Blocked", value: blockedCount, icon: Ban, color: "text-red-600" },
+  ];
+
+  // 2. Calculate Chart Data (Last 7 Days)
+  const chartData = [];
+  const days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date();
+    d.setDate(d.getDate() - i);
+    const dayName = days[d.getDay()];
+    // Count users joined on this day
+    const count = users.filter(u => {
+      const joined = u.createdAt?.toDate ? u.createdAt.toDate() : new Date(u.joinedAt || 0);
+      return joined.toDateString() === d.toDateString();
+    }).length;
+
+    chartData.push({ day: dayName, value: count });
+  }
+
+  const maxValue = Math.max(...chartData.map((d) => d.value), 10); // Min max 10 for visuals
   const chartHeight = 140;
 
   return (
     <div className="bg-white rounded-2xl border border-blue-100 p-4 mb-6">
       {/* Header */}
-    <div className="mb-4 flex items-center gap-1">
-  <History color="#2f56ee" size={14} />
-  <p className="text-[10px] text-gray-400">
-    Updated based on selected date range.
-  </p>
-</div>
+      <div className="mb-4 flex items-center gap-1">
+        <History color="#2f56ee" size={14} />
+        <p className="text-[10px] text-gray-400">
+          Updated based on live data.
+        </p>
+      </div>
 
 
       {/* ===== GRID LAYOUT (FIX) ===== */}
@@ -57,7 +77,7 @@ export default function CustomerGrowthTrend() {
                 {/* Bar */}
                 <div
                   className="w-6 bg-blue-200 rounded-t-md transition-all duration-500"
-                  style={{ height: `${barHeight}px` }}
+                  style={{ height: `${Math.max(barHeight, 4)}px` }}
                 />
 
                 {/* Day */}
