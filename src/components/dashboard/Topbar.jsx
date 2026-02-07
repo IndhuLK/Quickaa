@@ -1,14 +1,23 @@
 import React from "react";
-import { Settings, Bell } from "lucide-react";
+import { HelpCircle, Bell } from "lucide-react";
 import { dashboardRoutes } from "../../utils/dashboardRoutes";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
+import { topbarRoutes } from "../../utils/topbarRoutes";
 
 const Topbar = () => {
   const location = useLocation();
 
-  const currentRoute = dashboardRoutes.find(
-    (route) => route.path === location.pathname
-  );
+  const navigate = useNavigate();
+
+  // 1. Check in Sidebar Routes
+  let currentRoute = dashboardRoutes.find(r => r.path === location.pathname);
+
+  // 2. If not found, check in Topbar Routes
+  if (!currentRoute) {
+    currentRoute = topbarRoutes.find(r => 
+      location.pathname.startsWith(r.path)
+    );
+  }
 
   const title = currentRoute ? currentRoute.label : "Dashboard";
 
@@ -40,23 +49,31 @@ const Topbar = () => {
         </div>
 
         {/* SETTINGS */}
-        <div className="w-10 h-10 bg-pink-100 rounded-xl flex items-center justify-center cursor-pointer">
-          <Settings className="w-5 h-5 text-red-500" />
+        <div onClick={() => navigate("/admin/help")}
+        className="w-10 h-10 bg-pink-100 rounded-xl flex items-center justify-center cursor-pointer">
+          <HelpCircle className="w-5 h-5 text-red-500" />
         </div>
 
         {/* NOTIFICATION */}
-        <div className="w-10 h-10 bg-pink-100 rounded-xl flex items-center justify-center cursor-pointer">
+        <div onClick={() => navigate("/admin/notifications")}
+        className="w-10 h-10 bg-pink-100 rounded-xl flex items-center justify-center cursor-pointer">
           <Bell className="w-5 h-5 text-red-500" />
         </div>
 
         {/* USER */}
-        <div className="flex items-center gap-3 bg-pink-100 px-3 h-10 rounded-xl cursor-pointer">
-          <div className="text-right leading-tight">
-            <p className="text-xs text-red-500 font-semibold">User</p>
-            <p className="text-[11px] text-gray-600">Hello, User</p>
-          </div>
-          <div className="w-8 h-8 bg-white rounded-full" />
-        </div>
+       
+<div 
+  onClick={() => navigate("/admin/profile")}
+  className="flex items-center gap-3 bg-pink-100 px-3 h-10 rounded-xl cursor-pointer hover:bg-pink-200 transition-all"
+>
+  <div className="text-right leading-tight">
+    <p className="text-xs text-red-500 font-semibold">Admin</p>
+    <p className="text-[11px] text-gray-600">Hi, David</p>
+  </div>
+  <div className="w-8 h-8 bg-white rounded-full overflow-hidden border border-pink-200">
+    <img src="https://api.dicebear.com/7.x/avataaars/svg?seed=David" alt="user" />
+  </div>
+</div>
 
       </div>
     </header>

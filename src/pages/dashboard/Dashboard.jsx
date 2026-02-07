@@ -14,7 +14,7 @@ const Dashboard = () => {
       <div className="flex flex-col flex-1">
 
         {/* Topbar  */}
-        <Topbar />
+        <Topbar /> 
 
         
         <div className="p-6">

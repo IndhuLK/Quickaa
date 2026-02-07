@@ -157,11 +157,11 @@ const Card = ({ item, navigate, type }) => {
 
       <div className="p-3">
         <button
-          onClick={() =>
+          onClick={() => 
             navigate(
               type === "banner"
-                ? `/dashboard/banners/${item.id}`
-                : `/dashboard/campaigns/${item.id}`
+                ? `/admin/banners/${item.id}`
+                : `/admin/campaigns/${item.id}`
             )
           }
           className="w-full bg-red-500 text-white text-xs py-2 rounded-md hover:bg-red-600"

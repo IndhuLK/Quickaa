@@ -189,7 +189,7 @@ const Customers = () => {
                 {/* Action */}
                 <button
                   onClick={() =>
-                    navigate(`/dashboard/customers/${c.id}`, {
+                    navigate(`/admin/customers/${c.id}`, {
                       state: c,
                     })
                   }

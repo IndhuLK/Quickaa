@@ -8,7 +8,7 @@ import {
   Wallet,
   Tag,
   UserStar,
-  Settings,
+  Settings, Bell
 } from "lucide-react";
 
 export const dashboardRoutes = [
@@ -22,4 +22,6 @@ export const dashboardRoutes = [
   { label: "Offers & Banners", path: "/admin/offers", icon: Tag, color: "#de1b39" },
   { label: "Admin Management", path: "/admin/admin-management", icon: UserStar, color: "#e60063" },
   { label: "Settings", path: "/admin/settings", icon: Settings, color: "#969696" },
+  { label: "Notifications", path: "/admin/notifications", icon: Bell, color: "#f00a0a", hideInSidebar: true },
+  
 ];

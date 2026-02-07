@@ -37,7 +37,7 @@ const Settings = () => {
 
   return (
     <div className="p-4 md:p-8 bg-white min-h-screen pt-24">
-      {/* --- HEADER SECTION --- */}
+      {/* --- HEADER SECTION --- 
       <div className="flex flex-col md:flex-row justify-between items-center mb-10 gap-4">
         <h1 className="text-2xl font-black text-black">Offers & Banners</h1>
         
@@ -64,7 +64,7 @@ const Settings = () => {
              <img src="https://randomuser.me/api/portraits/men/32.jpg" className="w-10 h-10 rounded-full border-2 border-white" alt="profile" />
           </div>
         </div>
-      </div>
+      </div>*/}
 
       <div className="flex flex-col lg:flex-row gap-8">
         {/* --- MAIN CONFIGURATION CARDS --- */}
@@ -87,7 +87,7 @@ const Settings = () => {
           ))}
         </div>
 
-        {/* --- RIGHT SIDE OPTIONS DROPDOWN DESIGN --- */}
+        {/* --- RIGHT SIDE OPTIONS DROPDOWN DESIGN --- 
         <div className="w-full lg:w-80 space-y-6">
           {settingCards.slice(0, 3).map((card, idx) => (
             <div key={idx} className="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm">
@@ -104,7 +104,7 @@ const Settings = () => {
               ))}
             </div>
           ))}
-        </div>
+        </div>*/}
       </div>
     </div>
   );

@@ -1,11 +1,20 @@
 import React, { useState } from "react";
 import logo from "../../assets/images/logo.png";
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 import { dashboardRoutes } from "../../utils/dashboardRoutes";
 import { Menu } from "lucide-react";
 
 const Sidebar = () => {
   const [isCollapsed, setIsCollapsed] = useState(false);
+  const navigate = useNavigate(); 
+
+  const handleLogout = () => {
+    // 1. Local storage-la irukura token-ai remove pannuvom
+    localStorage.removeItem("adminToken");
+    
+    // 2. Direct-ah login page-ku redirect pannuvom
+    navigate("/admin-login");
+  };
 
   return (
     <aside
@@ -36,43 +45,39 @@ const Sidebar = () => {
       </div>
 
       {/* NAVIGATION */}
-      <nav className="flex-1 px-3">
-        <ul className="space-y-2">
-          {dashboardRoutes.map((item) => {
-            const Icon = item.icon;
+      {/* Sidebar.jsx navigation area */}
+<nav className="flex-1 px-3">
+  <ul className="space-y-2">
+    {dashboardRoutes
+      .filter(item => !item.hideInSidebar) // hideInSidebar: true irukura items-ai skip pannidum
+      .map((item) => {
+        const Icon = item.icon;
+        return (
+          <li key={item.label}>
+            <NavLink
+              to={item.path}
+              className={({ isActive }) =>
+                `flex items-center gap-3 px-4 py-3 rounded-2xl transition-all ${
+                  isActive ? "bg-red-500 text-white" : "text-gray-700 hover:bg-red-500 hover:text-white"
+                }`
+              }
+            >
+              <Icon size={18} />
+              {!isCollapsed && <span className="font-medium">{item.label}</span>}
+            </NavLink>
+          </li>
+        );
+    })}
+  </ul>
+</nav>
 
-            return (
-              <li key={item.label}>
-               
-<NavLink
-  to={item.path}
-  end={item.path === "/admin"} // Dashboard-ku matum exact match check pannum
-  className={({ isActive }) =>
-    `flex items-center gap-3 px-4 py-3 rounded-2xl transition-all ${
-      isActive
-        ? "bg-red-500 text-white"
-        : "text-gray-700 hover:bg-red-500 hover:text-white"
-    }`
-  }
->
-  <Icon size={18} />
-  {!isCollapsed && (
-    <span className="font-medium whitespace-nowrap">
-      {item.label}
-    </span>
-  )}
-</NavLink>
-              </li>
-            );
-          })}
-        </ul>
-      </nav>
-
-      {/* LOGOUT */}
+      {/* LOGOUT SECTION */}
       <div className="p-4">
         <button
+          onClick={handleLogout} // Intha function-ai inga call pannunga
           className={`
-            w-full bg-red-500 text-white py-2 rounded-full
+            w-full bg-gray-500 text-white py-2 rounded-full
+            hover:bg-black transition-colors duration-200
             ${isCollapsed ? "px-0" : "px-4"}
           `}
         >
