@@ -37,12 +37,12 @@ import ProtectedRoute from "./components/ProtectedRoute";
 
 const App = () => {
   const location = useLocation();
-  // Admin login page-la iruntha Navbar-ai hide panniduvom
-  const isAdminLogin = location.pathname === "/admin-login";
+  // Hide Navbar on admin routes and admin login
+  const shouldHideNavbar = location.pathname.startsWith("/admin");
 
   return (
     <>
-      {!isAdminLogin && <Navbar />}
+      {!shouldHideNavbar && <Navbar />}
 
       <Routes>
         {/* Public Routes */}

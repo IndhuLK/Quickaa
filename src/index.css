@@ -1,1 +1,14 @@
 @import "tailwindcss";
+
+@layer base {
+  html {
+    font-family: "Outfit", sans-serif;
+    
+  }
+  
+}
+
+@layer theme{
+  font-primary: "#E91C27";
+        font-softpink: "#FAC9C9",
+}
